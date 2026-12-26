@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>داشبورد پایش HTTP</title>
+<link rel="stylesheet" href="style.css">
+<header><div class="row">
+<strong><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#61ed99"/><path d="M8 23v-7m8 7V8m8 15V12" stroke="#092414" stroke-width="4"/></svg>داشبورد پایش HTTP</strong>
+<button hidden id="exit" class="light">خروج</button></div></header>
+<main>
+<section id="auth">
+<aside aria-hidden="true">
+<svg viewBox="0 0 360 360" fill="none">
+<defs>
+<linearGradient id="top" x2="1" y2="1"><stop stop-color="#278353"/><stop offset="1" stop-color="#0c231a"/></linearGradient>
+<g id="server" stroke="#69ec9e" stroke-linejoin="round">
+<path d="M68 145v30l112 56 112-56v-30" fill="#102b20"/>
+<path d="M180 201v30l112-56v-30" fill="#081910"/>
+<path d="M68 145l112-56 112 56-112 56Z" fill="url(#top)"/>
+<path d="M81 167l24 12" stroke-width="4"/>
+<path d="M251 181l5-3m5-2 5-3m5-2 5-3" stroke-width="4"/>
+</g></defs>
+<g stroke="#4fe98c" opacity=".55"><path d="M0 302l180-90 180 90M0 95l180 90 180-90M0 326l180-90 180 90M180 212v148"/>
+<circle cx="36" cy="284" r="4" fill="#76ffa3"/><circle cx="302" cy="273" r="4" fill="#76ffa3"/></g>
+<use href="#server" y="66"/><use href="#server" y="10"/><use href="#server" y="-46"/>
+<path d="M142 97l22 11 51-25" stroke="#9bffc1" stroke-width="7" stroke-linecap="round"/>
+</svg></aside>
+<div class="fields"><h1 id="title">ورود به حساب</h1>
+<form id="login">
+<label>نام کاربری<input dir="ltr" id="user" required pattern="[a-zA-Z0-9_]{3,32}" maxlength="32" autocomplete="username"></label>
+<small>۳ تا ۳۲ نویسه از حروف انگلیسی، عدد یا زیرخط</small>
+<label>گذرواژه<input dir="ltr" id="pass" type="password" required autocomplete="current-password"></label>
+<small>۸ تا ۶۴ نویسه</small>
+<button id="submit">ورود</button></form>
+<button class="light" id="switch">ساخت حساب جدید</button></div>
+</section>
+<div id="message" role="status"></div>
+<div hidden id="board">
+<div class="row"><h1>سرویس‌های من</h1><button class="light" id="reload">↻ دریافت دوباره</button><button id="add">＋ افزودن آدرس</button></div>
+<section id="editor" hidden><h2 id="heading"></h2>
+<form id="settings" class="row">
+<label>آدرس اینترنتی<input id="address" dir="ltr" type="url" required pattern="https?://.+" maxlength="2048" placeholder="https://"></label>
+<label>بازه (۳۰ تا ۳۰۰ ثانیه)<input id="interval" type="number" min="30" max="300" required value="30"></label>
+<label>آستانه (۰ تا ۱۰۰)<input id="threshold" type="number" min="0" max="100" required value="3"></label>
+<button>ذخیره</button><button type="button" class="light" id="cancel">انصراف</button></form></section>
+<div id="receipt"></div><div id="list"></div>
+<section><h2>گزارش سرویس</h2>
+<form class="row" id="report">
+<label>انتخاب آدرس<select dir="ltr" required id="choice"></select></label>
+<label>روز به وقت UTC<input type="date" required id="day"></label>
+<button id="query">دریافت گزارش</button></form></section>
+<div class="grid"><section><h2>آمار روزانه</h2><div id="stats"></div></section><section><h2>هشدارهای این آدرس</h2><div id="alerts"></div></section></div>
+</div></main>
+<script src="app.js"></script>
+</html>
